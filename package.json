@@ -1,0 +1,36 @@
+{
+  "name": "still-in-control",
+  "version": "0.1.0",
+  "description": "A live cohort study of new Solana pools: tokens whose mint or freeze authority is still live versus tokens that gave it up. Coingecko onchain pool data plus Solana mint account reads.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "backfill": "node --env-file=.env scripts/backfill.js",
+    "snapshot": "node --env-file=.env scripts/snapshot.js",
+    "test": "node --test test/*.test.js",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "keywords": [
+    "solana",
+    "coingecko",
+    "analytics",
+    "cohort",
+    "token-authority"
+  ],
+  "author": "ArkNet Digital",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1"
+  }
+}

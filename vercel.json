@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "vite build",
+  "outputDirectory": "dist",
+  "functions": { "api/*.js": { "maxDuration": 30 } },
+  "headers": [
+    { "source": "/data/(.*)", "headers": [{ "key": "cache-control", "value": "public, max-age=300, stale-while-revalidate=3600" }] }
+  ]
+}

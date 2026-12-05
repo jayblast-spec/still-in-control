@@ -1,0 +1,30 @@
+# Optional. Copy to .github/workflows/snapshot.yml to run the live tracker on GitHub Actions.
+# Appends one run to public/data/live.json every 6 hours and commits it.
+# Needs the repository secret COINGECKO_API_KEY. Delete this file if you would
+# rather run `npm run snapshot` yourself.
+name: snapshot
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: snapshot
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/snapshot.js
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_PLAN: pro
+      - name: Commit the new run
+        run: |
+          git config user.name "ArkNet Digital"
+          git config user.email "231209592+jayblast-spec@users.noreply.github.com"
+          git add public/data/live.json
+          git diff --cached --quiet || (git commit -m "snapshot: live tracker run" && git push)
